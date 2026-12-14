@@ -99,11 +99,13 @@ h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
 }
 .village { font-weight: 700; }
 .ornament { color: #a17a3e; font-size: 7cqw; line-height: 1; }
+#pakistan-clock { font-family: Georgia, serif; white-space: nowrap; }
+#countdown-label { font-size: clamp(10px, 2.8cqw, 21px); }
 #countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .3em;
-  margin: 1em 0;
+  margin: .4em 0;
   font-size: clamp(10px, 2.75cqw, 18px);
 }
 #countdown div { border: 1px solid #b39558; border-radius: 6px; background: #fff6; padding: .45em .1em; }

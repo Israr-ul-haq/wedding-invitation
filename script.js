@@ -139,10 +139,22 @@ card.addEventListener("pointercancel", (event) => {
 const eventStart = Date.parse(config.eventStart);
 const eventEnd = Date.parse(config.eventEnd);
 const countdownDisplay = document.getElementById("countdown");
+const countdownLabel = document.getElementById("countdown-label");
 const eventStatus = document.getElementById("event-status");
+const pakistanClock = document.getElementById("pakistan-clock");
+const pakistanTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Karachi",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true
+});
 
 function tick() {
   const now = Date.now();
+  const clockTime = pakistanTime.format(now);
+  if (pakistanClock.textContent !== clockTime) pakistanClock.textContent = clockTime;
+
+  countdownLabel.hidden = now >= eventStart;
   if (now >= eventStart) {
     const message = now >= eventEnd ? "تقریبِ ولیمہ اختتام پذیر ہو چکی ہے" : "تقریبِ ولیمہ جاری ہے";
     countdownDisplay.hidden = true;
