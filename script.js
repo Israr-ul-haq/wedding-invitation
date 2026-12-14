@@ -41,6 +41,7 @@ function showSlide(index) {
   next.disabled = index === slides.length - 1;
   progress.setAttribute("aria-valuenow", index + 1);
   progress.setAttribute("aria-valuetext", slides[index].getAttribute("aria-label"));
+  if (slides[index].contains(countdownDisplay)) tick();
   if (moveFocus) card.focus({ preventScroll: true });
   startProgress();
 }
@@ -106,7 +107,10 @@ card.addEventListener("focusin", (event) => {
 card.addEventListener("focusout", () => queueMicrotask(startProgress));
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pauseProgress();
-  else startProgress();
+  else {
+    tick();
+    startProgress();
+  }
 });
 
 card.addEventListener("pointerdown", (event) => {
@@ -141,18 +145,9 @@ const eventEnd = Date.parse(config.eventEnd);
 const countdownDisplay = document.getElementById("countdown");
 const countdownLabel = document.getElementById("countdown-label");
 const eventStatus = document.getElementById("event-status");
-const pakistanClock = document.getElementById("pakistan-clock");
-const pakistanTime = new Intl.DateTimeFormat("en-US", {
-  timeZone: "Asia/Karachi",
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true
-});
 
 function tick() {
   const now = Date.now();
-  const clockTime = pakistanTime.format(now);
-  if (pakistanClock.textContent !== clockTime) pakistanClock.textContent = clockTime;
 
   countdownLabel.hidden = now >= eventStart;
   if (now >= eventStart) {
@@ -182,6 +177,7 @@ function tick() {
 
 tick();
 
+window.addEventListener("pageshow", tick);
 setInterval(tick, 1000);
 
 // ==========================================

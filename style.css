@@ -99,7 +99,6 @@ h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
 }
 .village { font-weight: 700; }
 .ornament { color: #a17a3e; font-size: 7cqw; line-height: 1; }
-#pakistan-clock { font-family: Georgia, serif; white-space: nowrap; }
 #countdown-label { font-size: clamp(10px, 2.8cqw, 21px); }
 #countdown {
   display: grid;
