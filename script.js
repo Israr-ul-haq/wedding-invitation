@@ -21,14 +21,14 @@ let elapsed = 0;
 let lastFrame;
 let frameId;
 let gesture;
+let suppressCardClick = false;
 
 function showSlide(index) {
   if (index < 0 || index >= slides.length) return;
 
   const focused = document.activeElement;
   const moveFocus = slides[current].contains(focused)
-    || (index === 0 && focused === previous)
-    || (index === slides.length - 1 && focused === next);
+    || (index === 0 && focused === previous);
 
   current = index;
   elapsed = 0;
@@ -38,12 +38,15 @@ function showSlide(index) {
     fills[position].style.transform = `scaleX(${position < index ? 1 : 0})`;
   });
   previous.disabled = index === 0;
-  next.disabled = index === slides.length - 1;
   progress.setAttribute("aria-valuenow", index + 1);
   progress.setAttribute("aria-valuetext", slides[index].getAttribute("aria-label"));
   if (slides[index].contains(countdownDisplay)) tick();
   if (moveFocus) card.focus({ preventScroll: true });
   startProgress();
+}
+
+function nextSlide() {
+  showSlide((current + 1) % slides.length);
 }
 
 function advanceProgress(now) {
@@ -53,7 +56,7 @@ function advanceProgress(now) {
   const fraction = Math.min(1, elapsed / slideDuration);
   fills[current].style.transform = `scaleX(${fraction})`;
   if (fraction < 1) startProgress();
-  else if (current < slides.length - 1) showSlide(current + 1);
+  else nextSlide();
 }
 
 function startProgress() {
@@ -93,12 +96,17 @@ musicToggle.addEventListener("click", () => {
 });
 
 previous.addEventListener("click", () => showSlide(current - 1));
-next.addEventListener("click", () => showSlide(current + 1));
+next.addEventListener("click", nextSlide);
+
+card.addEventListener("click", (event) => {
+  if (!suppressCardClick && !event.target.closest("a, button")) nextSlide();
+});
 
 invitation.addEventListener("keydown", (event) => {
   if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
   event.preventDefault();
-  showSlide(current + (event.key === "ArrowRight" ? 1 : -1));
+  if (event.key === "ArrowRight") nextSlide();
+  else showSlide(current - 1);
 });
 
 card.addEventListener("focusin", (event) => {
@@ -114,7 +122,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 card.addEventListener("pointerdown", (event) => {
-  if (!event.isPrimary || event.pointerType === "mouse" || event.target.closest("a, button")) return;
+  if (!event.isPrimary) return;
+  suppressCardClick = false;
+  if (event.pointerType === "mouse" || event.target.closest("a, button")) return;
   gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
   pauseProgress();
 });
@@ -125,7 +135,9 @@ card.addEventListener("pointerup", (event) => {
   const dy = event.clientY - gesture.y;
   gesture = undefined;
   if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-    showSlide(current + (dx < 0 ? 1 : -1));
+    suppressCardClick = true;
+    if (dx < 0) nextSlide();
+    else showSlide(current - 1);
   }
   startProgress();
 });

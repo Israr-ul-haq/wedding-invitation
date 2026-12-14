@@ -1,6 +1,6 @@
 @font-face {
-  font-family: 'Noto Nastaliq Urdu';
-  src: url('assets/nastaliq.ttf') format('truetype');
+  font-family: 'Noto Naskh Arabic';
+  src: url('assets/naskh.ttf') format('truetype');
   font-weight: 400 700;
   font-display: swap;
 }
@@ -14,7 +14,7 @@
 :root {
   color: #403321;
   background: #e5ddca;
-  font-family: 'Noto Nastaliq Urdu', 'Geeza Pro', serif;
+  font-family: 'Noto Naskh Arabic', 'Geeza Pro', serif;
 }
 body {
   margin: 0;
@@ -73,8 +73,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .slide > div { margin: auto 0; padding: .3em 0 .6em; }
 h1, h2, p { margin: .45em 0; }
 h1 { font-size: clamp(18px, 5.5cqw, 43px); }
-h2 { font-size: clamp(14px, 3.9cqw, 29px); font-weight: 700; line-height: 2.05; }
-p { font-size: clamp(12px, 3.3cqw, 26px); line-height: 1.95; }
+h2 { font-size: clamp(16px, 4.35cqw, 32px); font-weight: 700; line-height: 1.6; }
+p { font-size: clamp(13px, 3.6cqw, 27px); line-height: 1.7; }
 small { display: block; margin-block-start: .45em; font-size: .8em; }
 .arabic { font-family: Amiri, 'Geeza Pro', serif; line-height: 1.5; }
 h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
@@ -133,12 +133,15 @@ h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
   aspect-ratio: 1;
   padding: 0 0 .1em;
   border-radius: 50%;
-  border: 1px solid #ab905950;
-  background: #f6efdcd9;
-  color: #72592f;
+  border: 1px solid #d9b975;
+  background: #74263a;
+  color: #fff0c8;
+  box-shadow: 0 2px 6px #4d1d2b45;
   direction: ltr;
   font: clamp(26px, 6cqw, 40px)/1 Georgia, serif;
 }
+.arrow:hover { background: #8d324a; }
+.arrow:active { background: #581c2c; }
 .arrow:disabled { visibility: hidden; }
 #previous { left: 5.5%; }
 #next { right: 5.5%; }
