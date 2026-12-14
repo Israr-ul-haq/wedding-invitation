@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>دعوتِ ولیمہ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="background-music" src="Abeer_Nehme_-_-_Bi_Saraha_(mp3.pm).mp3" preload="metadata" loop></audio>
+<div id="cover">
+  <button id="open" type="button" aria-label="لفافہ کھولیے">
+    <span class="envelope-art">
+      <img class="envelope" src="assets/envelope.webp" alt="">
+      <span class="seal" aria-hidden="true">ولیمہ</span>
+    </span>
+    <span class="envelope-caption">دعوتِ خاص آپ کے نام<br><small>لفافہ کھولیے</small>
+    </span>
+  </button>
+</div>
+<main id="invitation" inert aria-label="دعوتِ ولیمہ">
+  <div class="progress" dir="ltr" role="progressbar" aria-label="دعوت نامے کی پیش رفت" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+    <span class="progress-track"><span></span></span>
+    <span class="progress-track"><span></span></span>
+    <span class="progress-track"><span></span></span>
+    <span class="progress-track"><span></span></span>
+    <span class="progress-track"><span></span></span>
+    <span class="progress-track"><span></span></span>
+    <span class="progress-track"><span></span></span>
+    <span class="progress-track"><span></span></span>
+  </div>
+  <article class="card" tabindex="-1">
+    <section class="slide" aria-label="بسم اللہ">
+      <div>
+        <h1 class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h1>
+        <p>اللہ کے نام سے<br>جو بہت مہربان،<br>نہایت رحم والا ہے</p>
+      </div>
+    </section>
+    <section class="slide" aria-label="قرآنی آیت" hidden>
+      <div>
+        <h2 class="arabic">وَخَلَقْنَاكُمْ أَزْوَاجًا</h2>
+        <p>”اور ہم نے تمہیں جوڑوں میں پیدا کیا“<br><small>سورۃ النباء، آیت 8</small></p>
+      </div>
+    </section>
+    <section class="slide" aria-label="اعلانِ ولیمہ" hidden>
+      <div>
+        <img class="couple" src="assets/couple-trim.webp" alt="">
+        <h2>اسرار الحق</h2>
+        <p>ولد فضل حق</p>
+        <p>اور</p>
+        <h2>سمنہ اخلاق</h2>
+      </div>
+    </section>
+    <section class="slide family-slide" aria-label="دعوت" hidden>
+      <div>
+        <div class="ornament" aria-hidden="true">❦</div>
+        <p>تقریبِ ولیمہ میں آپ کی شرکت<br>ہمارے لیے باعثِ مسرت و صد افتخار ہوگی</p>
+        <h2>خاندان</h2>
+        <div class="family-names">
+          <div>
+            <p>ڈاکٹر اعزاز الحق<br>و برادران</p>
+            <p>اکرام الحق<br>و برادران</p>
+          </div>
+          <div>
+            <p>فضل حق<br><a class="family-phone" dir="ltr" href="tel:+923430791782">+923430791782</a></p>
+            <p>عبدالحق<br><a class="family-phone" dir="ltr" href="tel:+923327578362">+923327578362</a></p>
+          </div>
+        </div>
+        <p class="village">گاؤں مرالہ، تحصیل کھاریاں، ضلع گجرات</p>
+      </div>
+    </section>
+    <section class="slide" aria-label="دعائے نکاح" hidden>
+      <div>
+        <h2 class="arabic">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</h2>
+        <p>”اللہ تم دونوں کو برکت دے،<br>تم پر برکت نازل کرے،<br>اور بھلائی میں جمع رکھے“<br><small>ابو داؤد، ترمذی</small></p>
+      </div>
+    </section>
+    <section class="slide" aria-label="تاریخ اور وقت" hidden>
+      <div>
+        <h2>تقریبِ ولیمہ</h2>
+        <p>بروز منگل، 22 دسمبر 2026ء<br>دوپہر 2 سے 4 بجے تک<br><small>پاکستانی وقت</small></p>
+        <div id="countdown" dir="ltr">
+          <div><b id="d">00</b>دن</div>
+          <div><b id="h">00</b>گھنٹے</div>
+          <div><b id="m">00</b>منٹ</div>
+          <div><b id="s">00</b>ثانیے</div>
+        </div>
+        <p id="event-status" role="status" hidden></p>
+      </div>
+    </section>
+    <section class="slide" aria-label="مقام" hidden>
+      <div>
+        <div class="ornament" aria-hidden="true">❦</div>
+        <h2 dir="ltr" lang="en" class="english">Spice Villa</h2>
+        <p dir="ltr" lang="en" class="english">G.T. Road, opposite the NADRA Office, Kharian, Punjab 50090, Pakistan</p>
+        <a class="btn" href="https://maps.app.goo.gl/28Tn3yWUNCLX2NRY6" target="_blank" rel="noopener">راستہ دیکھیں</a>
+        <button class="btn secondary" id="calendar" type="button">تقریب کیلنڈر میں محفوظ کریں</button>
+      </div>
+    </section>
+    <section class="slide" aria-label="حاضری کی تصدیق" hidden>
+      <div>
+        <p>آپ کی آمد ہماری خوشیوں کو دوبالا کرے گی</p>
+        <button class="btn" id="rsvp" type="button">اپنی حاضری کی تصدیق کریں</button>
+        <small>واٹس ایپ کھلے گا</small>
+      </div>
+    </section>
+    <button id="previous" class="arrow" type="button" aria-label="پچھلا صفحہ" disabled>‹</button>
+    <button id="next" class="arrow" type="button" aria-label="اگلا صفحہ">›</button>
+    <button id="music-toggle" type="button" aria-label="پس منظر کی موسیقی" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="sound-on" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+        <path class="sound-off" d="m16 9 5 6m0-6-5 6"/>
+      </svg>
+    </button>
+  </article>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
