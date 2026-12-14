@@ -71,10 +71,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   scrollbar-width: thin;
 }
 .slide > div { margin: auto 0; padding: .3em 0 .6em; }
-h1, h2, p { margin: .45em 0; }
+h1, h2, p { margin: .4em 0; }
 h1 { font-size: clamp(18px, 5.5cqw, 43px); }
-h2 { font-size: clamp(18px, 4.7cqw, 35px); font-weight: 700; line-height: 1.6; }
-p { font-size: clamp(15px, 3.95cqw, 30px); line-height: 1.65; }
+h2 { font-size: clamp(19px, 5cqw, 38px); font-weight: 700; line-height: 1.6; }
+p { font-size: clamp(16px, 4.25cqw, 32px); line-height: 1.65; }
 small { display: block; margin-block-start: .45em; font-size: .85em; }
 .arabic { font-family: Amiri, 'Geeza Pro', serif; line-height: 1.5; }
 h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
@@ -90,7 +90,7 @@ h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
 }
 .family-names > div { padding: .25em .15em; }
 .family-names > div + div { border-inline-start: 1px solid #a9854355; }
-.family-names p { font-size: clamp(12px, 3.45cqw, 25px); }
+.family-names p { font-size: clamp(13px, 3.65cqw, 27px); }
 .family-phone {
   display: inline-block;
   color: #6d522a;
@@ -120,7 +120,7 @@ h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
   color: white;
   text-decoration: none;
   line-height: 1.8;
-  font-size: clamp(13px, 3.35cqw, 22px);
+  font-size: clamp(14px, 3.55cqw, 24px);
 }
 .secondary { background: #faf3e3; color: #49321e; border-color: #b39558; }
 .arrow {
@@ -222,17 +222,18 @@ h2.arabic { font-size: clamp(13px, 4.3cqw, 33px); font-weight: 400; }
 .open .envelope-art::after { transform: rotateX(156deg); }
 .open .envelope { opacity: 0; }
 .open .seal { opacity: 0; scale: .8; }
-.envelope-caption { display: block; margin-top: 1em; font-size: clamp(19px, 4.3vw, 26px); line-height: 1.8; }
+.envelope-caption { display: block; margin-top: 1em; font-size: clamp(21px, 4.5vw, 29px); line-height: 1.8; }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { transition: none !important; }
 }
 .card:focus { outline: none; }
 @container (max-width: 260px) {
-  h2 { font-size: 14px; line-height: 1.65; }
-  p { font-size: 12px; line-height: 1.55; }
+  h2 { font-size: 15px; line-height: 1.55; }
+  p { font-size: 13px; line-height: 1.5; }
   .family-slide h2, .family-slide p { margin-block: .2em; }
   .family-slide .family-names { margin-block: .3em; }
-  .family-slide .ornament { font-size: 5cqw; }
+  .family-slide { inset-block: 12%; }
+  .family-slide .ornament { display: none; }
   .couple { height: 30cqw; }
   .arrow { width: 34px; }
   #previous { left: 3%; }
